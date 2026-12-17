@@ -39,11 +39,27 @@ class DashboardController extends Controller
             ? (int) round($onTimeCount / $completedCount * 100)
             : 0;
 
+        // Weekly production: good units by weekday of due date (Mon-Sun),
+        // computed from live work-order data — never hardcoded.
+        $weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        $weeklyProduction = array_fill_keys($weekdays, 0);
+        foreach (WorkOrder::all() as $wo) {
+            if ($wo->due_date) {
+                $day = \Carbon\Carbon::parse($wo->due_date)->format('D');
+                if (array_key_exists($day, $weeklyProduction)) {
+                    $weeklyProduction[$day] += (int) $wo->good_qty;
+                }
+            }
+        }
+        $weeklyMax = max(1, max($weeklyProduction));
+
         return view('dashboard.index', [
             'openWorkOrders' => $openWorkOrders,
             'lowStockItems' => $lowStockItems,
             'awaitingShipment' => $awaitingShipment,
             'onTimePct' => $onTimePct,
+            'weeklyProduction' => $weeklyProduction,
+            'weeklyMax' => $weeklyMax,
             'recentWorkOrders' => WorkOrder::with('item')->latest()->take(5)->get(),
             'recentOrders' => Order::latest()->take(5)->get(),
             'recentMovements' => StockMovement::with('item')->latest()->take(10)->get(),

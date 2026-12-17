@@ -36,6 +36,7 @@
                         <th>Item</th>
                         <th>Location</th>
                         <th class="num">Stock</th>
+                        <th>Stock Level</th>
                         <th class="num">Reserved</th>
                         <th class="num">Available</th>
                         <th class="num">Min. Stock</th>
@@ -51,6 +52,16 @@
                             <td><strong>{{ $item->name }}</strong></td>
                             <td>{{ $item->location }}</td>
                             <td class="num"><strong>{{ $item->stock_qty }}</strong></td>
+                            <td>
+                                @php
+                                    $levelTarget = max($item->min_stock * 2, 1);
+                                    $levelPct = (int) min(100, round($item->stock_qty / $levelTarget * 100));
+                                    $levelClass = $item->status() === 'Out' ? 'stock-bar-out' : ($item->status() === 'Low' ? 'stock-bar-low' : '');
+                                @endphp
+                                <div class="stock-bar" title="Stock {{ $item->stock_qty }} of {{ $levelTarget }} (2× minimum)">
+                                    <div class="stock-bar-fill {{ $levelClass }}" style="width: {{ $levelPct }}%"></div>
+                                </div>
+                            </td>
                             <td class="num">{{ $item->reservedQty() }}</td>
                             <td class="num">{{ $item->availableQty() }}</td>
                             <td class="num">{{ $item->min_stock }}</td>

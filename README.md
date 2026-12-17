@@ -159,8 +159,14 @@ php artisan test --filter MiniErpFlowTest
 
 ## Design / accessibility
 
-Simple high-contrast palette (white background, near-black text #111,
-dark-blue primary #1d4ed8, dark-navy header). No low-contrast grey text.
+Soft warm theme: warm background #F7F3EC, white cards with soft shadows and
+rounded corners, dark-navy sidebar with gold icons. Simple high-contrast
+palette (near-black text #111, dark-blue primary #1d4ed8, dark-navy header).
+No low-contrast grey text. Dashboard has colour-coded KPI cards with inline
+SVG icons (blue clipboard, amber warning, green truck, teal check) and a
+weekly production bar chart built from live work-order data with plain CSS —
+no chart library, no external icon CDN. Tables are zebra-striped with sticky
+headers, and Inventory shows a stock-level bar (stock vs 2× minimum).
 English on top, small Chinese below — only on tabs and topics
 (Dashboard / 儀表板, Inventory / 庫存, Work Orders / 製令,
 Orders / 訂單, BOM / 料表, Material Orders / 採購單). Everything else
